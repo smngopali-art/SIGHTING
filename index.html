@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b2a">
+  <title>My Rummy Card Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">♠ RUMMY <span>CLUB</span></div>
+      <div class="subtitle">Your table. Your rules.</div>
+    </div>
+    <button class="small-btn" id="rulesBtn">Rules</button>
+  </header>
+
+  <main>
+    <section id="setupScreen" class="panel setup-panel">
+      <div class="hero">
+        <div class="hero-icon">🂡</div>
+        <h1>Let's Play Rummy</h1>
+        <p>Set up your table and start playing.</p>
+      </div>
+
+      <label for="playerCount">Number of players</label>
+      <select id="playerCount">
+        <option value="2">2 Players</option>
+        <option value="3">3 Players</option>
+        <option value="4" selected>4 Players</option>
+        <option value="5">5 Players</option>
+      </select>
+
+      <div id="nameInputs" class="name-inputs"></div>
+      <button class="primary-btn full-btn" id="startBtn">START GAME</button>
+      <p class="setup-note">5 rounds · 7 cards each · Lowest score wins</p>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="game-toolbar">
+        <div>
+          <div class="round-label" id="roundLabel">ROUND 1 / 5</div>
+          <div class="turn-label" id="turnLabel">Your turn</div>
+        </div>
+        <div class="timer-box" id="timerBox">
+          <span class="timer-caption">DISCARD TIME</span>
+          <strong id="timer">30</strong>
+          <span class="timer-unit">SEC</span>
+        </div>
+      </div>
+
+      <div class="table">
+        <div class="table-top">
+          <div class="opponents" id="opponents"></div>
+        </div>
+
+        <div class="table-middle">
+          <div class="pile-area">
+            <div class="pile-title">DRAW PILE</div>
+            <button class="card pile-card face-down" id="drawPile" aria-label="Draw card">
+              <span>♠</span><small>RUMMY</small>
+            </button>
+            <div class="pile-count" id="deckCount">0 cards</div>
+          </div>
+
+          <div class="indicator-area">
+            <div class="pile-title">JOKER INDICATOR</div>
+            <div id="indicatorCard" class="card indicator-card"></div>
+            <div id="jokerInfo" class="joker-info">Jokers will appear here</div>
+          </div>
+
+          <div class="pile-area">
+            <div class="pile-title">DISCARD PILE</div>
+            <button class="card discard-card" id="discardPile" aria-label="Take top discard">
+              <span>—</span>
+            </button>
+            <div class="pile-count" id="discardCount">0 cards</div>
+          </div>
+        </div>
+
+        <div class="table-bottom">
+          <div class="player-strip">
+            <div>
+              <strong id="humanName">You</strong>
+              <span class="you-tag">YOU</span>
+            </div>
+            <span id="handCount">7 cards</span>
+          </div>
+          <div id="hand" class="hand"></div>
+        </div>
+      </div>
+
+      <div class="action-panel">
+        <div class="action-status" id="status">Draw a card to begin your turn.</div>
+        <div class="action-buttons">
+          <button class="primary-btn" id="drawDeckBtn">Draw from deck</button>
+          <button class="secondary-btn" id="drawDiscardBtn">Take discard</button>
+          <button class="danger-btn" id="discardBtn" disabled>Discard selected</button>
+        </div>
+      </div>
+
+      <section class="arrangement-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Your arrangement</h2>
+            <p>Create one group of 3 and one group of 4.</p>
+          </div>
+          <span class="arrange-badge">4 + 3</span>
+        </div>
+
+        <div class="group-actions">
+          <button class="secondary-btn" id="group3Btn">Group selected 3</button>
+          <button class="secondary-btn" id="group4Btn">Group selected 4</button>
+          <button class="plain-btn" id="clearGroupsBtn">Clear groups</button>
+        </div>
+        <div id="groups" class="groups">
+          <p class="empty-groups">Your groups will appear here.</p>
+        </div>
+        <div class="declare-actions">
+          <button class="primary-btn" id="declareBtn">DECLARE 4 + 3</button>
+          <button class="secondary-btn" id="finishTurnBtn">Finish turn</button>
+        </div>
+        <p class="help-text">Tap cards in your hand to select them. Create valid groups of 3 or 4. You can remove a group to rearrange it.</p>
+      </section>
+
+      <section class="score-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Scoreboard</h2>
+            <p>Lowest total score wins.</p>
+          </div>
+          <span class="round-pill" id="scoreRound">Round 1</span>
+        </div>
+        <div id="scoreboard"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="messageModal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modalTitle">Round result</h2>
+      <div id="modalBody"></div>
+      <button class="primary-btn full-btn" id="modalBtn">Continue</button>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal hidden">
+    <div class="modal-card rules-card">
+      <button class="modal-close" id="closeRules">×</button>
+      <h2>Game Rules</h2>
+      <ul>
+        <li>2–5 players. Each player receives 7 cards.</li>
+        <li>One card is turned face-up as the Joker indicator. If it is the real Joker, another card is turned.</li>
+        <li>For 2–4 players, all four suits of the next rank are game Jokers.</li>
+        <li>For 5 players, the next rank in all suits and an extra card of the indicator suit are Jokers. If the next rank is Ace, the extra card is 2 of the indicator suit.</li>
+        <li>The real Joker is wild and scores the indicator card's value if unused.</li>
+        <li>Arrange exactly one valid group of 4 and one valid group of 3 to declare.</li>
+        <li>Groups can be sequences or sets of the same rank in different suits. Game Jokers can help complete groups.</li>
+        <li>A = 1, number cards = face value, J = 11, Q = 12, K = 13.</li>
+        <li>An unused game Joker scores 14 points.</li>
+        <li>The declarer scores zero. Lowest cumulative score after 5 rounds wins.</li>
+        <li>Only the top card of the discard pile can be taken.</li>
+        <li>You must draw one card before discarding one card.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
