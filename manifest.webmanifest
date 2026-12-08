@@ -1,24 +1,22 @@
 {
-  "id": "./",
-  "name": "Sighting",
-  "short_name": "Sighting",
-  "description": "Play the Sighting card game.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#064e2b",
-  "theme_color": "#064e2b",
-  "icons": [
-    {
-      "src": "./icons/sighting-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/sighting-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+  "background_color": "#c81616",
+  "dir": "auto",
+  "display": "fullscreen",
+  "name": "GAME SIGHTING",
+  "orientation": "landscape",
+  "scope": "https://smngopali-art.github.io/SIGHTING/",
+  "short_name": "GSC",
+  "start_url": "https://smngopali-art.github.io/SIGHTING/",
+  "theme_color": "#13e09d",
+  "id": "Haqse",
+  "lang": "en",
+  "display_override": [
+    "fullscreen",
+    "window-controls-overlay",
+    "browser"
+  ],
+  "prefer_related_applications": true,
+  "categories": [
+    "entertainment"
   ]
 }
