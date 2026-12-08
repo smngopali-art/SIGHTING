@@ -1,22 +1,50 @@
+
 {
-  "background_color": "#c81616",
-  "dir": "auto",
-  "display": "fullscreen",
-  "name": "GAME SIGHTING",
-  "orientation": "landscape",
-  "scope": "https://smngopali-art.github.io/SIGHTING/",
-  "short_name": "GSC",
-  "start_url": "https://smngopali-art.github.io/SIGHTING/",
-  "theme_color": "#13e09d",
-  "id": "Haqse",
+  "id": "./",
+  "name": "Sighting - Card Game",
+  "short_name": "Sighting",
+  "description": "Enjoy Sighting, a fun multiplayer card game. Play with friends, arrange your cards, use Jokers wisely and compete to get the lowest score.",
   "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
   "display_override": [
-    "fullscreen",
-    "window-controls-overlay",
-    "browser"
+    "standalone",
+    "minimal-ui"
   ],
-  "prefer_related_applications": true,
+  "orientation": "portrait",
+  "background_color": "#064e2b",
+  "theme_color": "#064e2b",
   "categories": [
+    "games",
     "entertainment"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/sighting-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/sighting-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/sighting-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/sighting-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
